@@ -82,18 +82,7 @@ function renderCards(list) {
   grid.innerHTML = '';
 
   if (list.length === 0) {
-    grid.innerHTML = `
-      <p style="
-        grid-column: 1 / -1;
-        text-align: center;
-        color: #8a99b0;
-        padding: 40px;
-        font-weight: 700;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        font-size: 12px;
-      ">Tidak ada modul ditemukan</p>
-    `;
+    grid.innerHTML = '<p class="empty">Modul tidak ditemukan. Coba kata kunci lain.</p>';
     return;
   }
 
@@ -103,15 +92,14 @@ function renderCards(list) {
     card.href = app.url;
     card.target = '_blank';
     card.rel = 'noopener noreferrer';
-    card.style.animationDelay = `${i * 0.05}s`;
     card.setAttribute('aria-label', `Buka ${app.name}`);
 
     card.innerHTML = `
-      <div class="clay-led online"></div>
-      <div class="clay-icon ${app.color}">${app.icon}</div>
-      <h3>${app.name}</h3>
-      <p>${app.desc}</p>
-      <button class="clay-btn" type="button">Buka</button>
+      <span class="clay-icon ${app.color}" aria-hidden="true">${app.icon}</span>
+      <span class="card-text">
+        <h3>${app.name}</h3>
+        <p>${app.desc}</p>
+      </span>
     `;
 
     grid.appendChild(card);
@@ -145,7 +133,7 @@ updateClock();
 // ============ INIT ============
 function init() {
   yearEl.textContent = new Date().getFullYear();
-  onlineCountEl.textContent = `${apps.length} Online`;
+  onlineCountEl.textContent = `${apps.length} modul`;
   renderCards(apps);
 }
 
