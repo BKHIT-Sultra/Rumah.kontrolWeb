@@ -38,3 +38,21 @@ body { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; background: var
 .card-text p { font-size: 13px; color: var(--muted); }
 .empty { grid-column: 1 / -1; text-align: center; padding: 32px; color: var(--muted); }
 .clay-footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); text-align: center; }
+
+/* Animasi latar */
+.bg-anim { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+.bg-anim::before, .bg-anim::after { content: ''; position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; animation: drift 22s ease-in-out infinite alternate; }
+.bg-anim::before { top: -20vmax; left: -20vmax; background: radial-gradient(circle, rgba(47,125,101,.22), transparent 65%); }
+.bg-anim::after { right: -20vmax; bottom: -20vmax; background: radial-gradient(circle, rgba(202,164,80,.2), transparent 65%); animation-delay: -11s; }
+.bg-anim span { position: absolute; top: -50px; opacity: .45; animation: fall linear infinite; }
+@keyframes drift { to { transform: translate(8vw, 6vh) scale(1.15); } }
+@keyframes fall {
+  25% { transform: translate(30px, 27vh) rotate(90deg); }
+  50% { transform: translate(-20px, 55vh) rotate(180deg); }
+  75% { transform: translate(30px, 82vh) rotate(270deg); }
+  100% { transform: translate(0, 110vh) rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-anim span { display: none; }
+  .bg-anim::before, .bg-anim::after { animation: none; }
+}
