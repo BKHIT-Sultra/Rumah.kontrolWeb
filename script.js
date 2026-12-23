@@ -35,7 +35,7 @@ const apps = [
   },
   {
     name: "Dokumen ISO",
-    url: "https://script.google.com/macros/s/AKfycbwll5XbIcYqgt9j89RT2vSQfGRZveWGECgiL-yO0REkbXh88-OerNsIVbZgXGbSu-x3AA/exec",
+    url: "https://bkhit-sultra.github.io/ISO.Doc/",
     icon: "📁",
     desc: "Manajemen Dokumen ISO",
     color: "navy"
