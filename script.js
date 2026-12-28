@@ -35,7 +35,7 @@ const apps = [
   },
   {
     name: "Dokumen ISO",
-    url: "https://bkhit-sultra.github.io/ISO.Doc/",
+    url: "https://script.google.com/macros/s/AKfycbwll5XbIcYqgt9j89RT2vSQfGRZveWGECgiL-yO0REkbXh88-OerNsIVbZgXGbSu-x3AA/exec",
     icon: "📁",
     desc: "Manajemen Dokumen ISO",
     color: "navy"
@@ -67,6 +67,13 @@ const apps = [
     icon: "🔬",
     desc: "Riset & Penelitian PDP",
     color: "orange"
+  },
+  {
+    name: "Verifikasi Data",
+    url: "https://script.google.com/macros/s/AKfycbxf0ENFTNamQ-KCADMW_mBF5FxQI54Vvd_AHY_BiPq-jy702TtbzHeXp_8yUALPj-twew/exec",
+    icon: "✅",
+    desc: "Verifikasi & Perbaikan Data",
+    color: "sage"
   }
 ];
 
