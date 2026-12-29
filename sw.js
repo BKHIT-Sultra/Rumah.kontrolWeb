@@ -1,7 +1,7 @@
 // Service Worker Ruang Kontrol
 // Naikkan VERSI setiap kali Anda menambah/menghapus file di daftar SHELL.
 const PREFIX = 'ruang-kontrol-';
-const VERSI = PREFIX + 'v1';
+const VERSI = PREFIX + 'v2';
 const SHELL = [
   './',
   './index.html',
@@ -10,7 +10,9 @@ const SHELL = [
   './pwa.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './icons/maskable-512.png',
+  './icons/apple-touch-icon.png'
 ];
 const SHELL_URLS = SHELL.map(p => new URL(p, self.location).href);
 
