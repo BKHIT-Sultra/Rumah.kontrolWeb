@@ -1,7 +1,7 @@
 // Service Worker Ruang Kontrol
 // Naikkan VERSI setiap kali Anda menambah/menghapus file di daftar SHELL.
 const PREFIX = 'ruang-kontrol-';
-const VERSI = PREFIX + 'v2';
+const VERSI = PREFIX + 'v3';
 const SHELL = [
   './',
   './index.html',
