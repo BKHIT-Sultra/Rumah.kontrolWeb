@@ -41,12 +41,14 @@ body { min-height: 100vh; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-ser
 .clay-card:nth-child(1) { grid-column: span 2; grid-row: span 2; padding: 24px; background: #e2f0e7; }
 .clay-card:nth-child(4), .clay-card:nth-child(7) { grid-column: span 2; }
 .clay-icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; font-size: 22px; border-radius: 15px; }
+.clay-icon svg { width: 22px; height: 22px; }
 .clay-icon.navy { background: #e6ecf6; }
 .clay-icon.steel { background: #e4eff3; }
 .clay-icon.bronze { background: #f4eedf; }
 .clay-icon.orange { background: #fbebe3; }
 .clay-icon.sage { background: #e3f1e9; }
 .clay-card:nth-child(1) .clay-icon { width: 56px; height: 56px; font-size: 27px; }
+.clay-card:nth-child(1) .clay-icon svg { width: 28px; height: 28px; }
 .card-text { display: block; padding-right: 28px; }
 .card-text h3 { font-size: 15px; line-height: 1.35; letter-spacing: -.02em; }
 .card-text p { margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.45; }
