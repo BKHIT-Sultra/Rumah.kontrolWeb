@@ -37,7 +37,7 @@ body { min-height: 100vh; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-ser
 .clay-card:nth-child(2n) { animation-delay: .06s; }
 .clay-card:nth-child(3n) { animation-delay: .12s; }
 .clay-card::before { content: ''; position: absolute; right: -38px; top: -42px; width: 112px; height: 112px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(47,125,101,.16), rgba(47,125,101,.02) 68%); transition: transform .35s ease, opacity .35s ease; }
-.clay-card::after { content: 'â†—'; position: absolute; right: 18px; bottom: 18px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #f1f5f2; color: var(--brand); font-size: 17px; transition: background .2s ease, color .2s ease, transform .2s ease; }
+.clay-card::after { content: '↗'; position: absolute; right: 18px; bottom: 18px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #f1f5f2; color: var(--brand); font-size: 17px; transition: background .2s ease, color .2s ease, transform .2s ease; }
 .clay-card:hover { transform: translateY(-3px); border-color: #a6c7b6; box-shadow: 0 14px 28px rgba(22, 60, 54, .09); }
 .clay-card:hover::before { transform: scale(1.18) translate(-4px, 4px); opacity: .9; }
 .clay-card:hover::after { transform: translate(2px, -2px); background: var(--brand); color: #fff; }
