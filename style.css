@@ -33,14 +33,25 @@ body { min-height: 100vh; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-ser
 .clay-search input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .clay-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(142px, auto); grid-auto-flow: dense; gap: 14px; }
-.clay-card { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 20px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); text-decoration: none; color: inherit; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.clay-card { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 20px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); text-decoration: none; color: inherit; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; animation: cardIn .45s ease both; }
+.clay-card:nth-child(2n) { animation-delay: .06s; }
+.clay-card:nth-child(3n) { animation-delay: .12s; }
+.clay-card::before { content: ''; position: absolute; right: -38px; top: -42px; width: 112px; height: 112px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(47,125,101,.16), rgba(47,125,101,.02) 68%); transition: transform .35s ease, opacity .35s ease; }
 .clay-card::after { content: '↗'; position: absolute; right: 18px; bottom: 18px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #f1f5f2; color: var(--brand); font-size: 17px; transition: background .2s ease, color .2s ease, transform .2s ease; }
 .clay-card:hover { transform: translateY(-3px); border-color: #a6c7b6; box-shadow: 0 14px 28px rgba(22, 60, 54, .09); }
+.clay-card:hover::before { transform: scale(1.18) translate(-4px, 4px); opacity: .9; }
 .clay-card:hover::after { transform: translate(2px, -2px); background: var(--brand); color: #fff; }
 .clay-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .clay-card:nth-child(1) { grid-column: span 2; grid-row: span 2; padding: 24px; background: #e2f0e7; }
 .clay-card:nth-child(4), .clay-card:nth-child(7) { grid-column: span 2; }
-.clay-icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; font-size: 22px; border-radius: 15px; }
+.card-art { position: absolute; right: 18px; top: 18px; width: 58px; height: 58px; opacity: .58; transition: transform .35s ease, opacity .35s ease; }
+.card-art span { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(47,125,101,.08); animation: artPulse 2.8s ease-in-out infinite; }
+.card-art span:nth-child(1) { right: 4px; top: 12px; }
+.card-art span:nth-child(2) { right: 30px; top: 3px; animation-delay: -.9s; }
+.card-art span:nth-child(3) { right: 24px; top: 38px; width: 4px; height: 4px; animation-delay: -1.8s; }
+.clay-card:hover .card-art { transform: translate(-5px, 4px) rotate(8deg); opacity: 1; }
+.clay-icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; font-size: 22px; border-radius: 15px; transition: transform .25s ease, box-shadow .25s ease; }
+.clay-card:hover .clay-icon { transform: translateY(-2px) scale(1.04); box-shadow: 0 8px 16px rgba(22,60,54,.08); }
 .clay-icon svg { width: 22px; height: 22px; }
 .clay-icon.navy { background: #e6ecf6; }
 .clay-icon.steel { background: #e4eff3; }
@@ -63,6 +74,8 @@ body { min-height: 100vh; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-ser
 .bg-anim::after { right: -20vmax; bottom: -20vmax; background: radial-gradient(circle, rgba(202,164,80,.12), transparent 65%); animation-delay: -11s; }
 .bg-anim span { position: absolute; top: -50px; opacity: .3; animation: fall linear infinite; }
 @keyframes drift { to { transform: translate(8vw, 6vh) scale(1.15); } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes artPulse { 0%, 100% { transform: scale(.75); opacity: .55; } 50% { transform: scale(1.25); opacity: 1; } }
 @keyframes fall {
   25% { transform: translate(30px, 27vh) rotate(90deg); }
   50% { transform: translate(-20px, 55vh) rotate(180deg); }

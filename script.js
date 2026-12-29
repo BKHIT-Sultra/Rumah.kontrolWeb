@@ -102,6 +102,9 @@ function renderCards(list) {
     card.setAttribute('aria-label', `Buka ${app.name}`);
 
     card.innerHTML = `
+      <span class="card-art" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
       <span class="clay-icon ${app.color}" aria-hidden="true">${app.icon}</span>
       <span class="card-text">
         <h3>${app.name}</h3>
